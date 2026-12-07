@@ -1,0 +1,30 @@
+# Example: run the repair agent whenever the bank's connectivity drops a pacs.002 status report.
+# Copy into .github/workflows/ of a private payments-ops repository.
+name: Repair rejected payments
+
+on:
+  schedule:
+    - cron: "*/30 6-18 * * 1-5"   # every 30 minutes during operating hours
+  workflow_dispatch:
+
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      PAYREPAIR_HOME: ops-data
+      PAYREPAIR_BIC: ${{ vars.INSTRUCTING_BIC }}
+      PAYREPAIR_CHECKERS: ${{ vars.PAYREPAIR_CHECKERS }}   # who may approve repairs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install "payment-repair-agent[claude] @ git+https://github.com/manoj652/payment-repair-agent"
+      # pacs.002 files land in ops-data/inbox, sent pacs.008 files in ops-data/sent, reference data in ops-data/refdata
+      - run: payrepair watch ops-data/inbox --sent ops-data/sent --refdata ops-data/refdata --once
+      - run: payrepair proposals > proposals.txt
+      - run: payrepair verify-audit
+      - uses: actions/upload-artifact@v4
+        with: { name: repairs, path: "proposals.txt\nops-data/audit.jsonl" }
+      # A named checker approves with `payrepair approve` or POST /proposals/{id}/approve;
+      # approved repairs appear in ops-data/outbox as new pacs.008 files for the payment gateway.

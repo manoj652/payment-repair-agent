@@ -1,0 +1,32 @@
+{
+  "NOVAGB2LXXX": {
+    "name": "Nova Bank plc (synthetic)",
+    "country": "GB",
+    "iban_bank_code": "GB:NOVA"
+  },
+  "HALOGB2LXXX": {
+    "name": "Halo Bank plc (synthetic)",
+    "country": "GB",
+    "iban_bank_code": "GB:HALO"
+  },
+  "ZEPHDEFFXXX": {
+    "name": "Zephyr Bank AG (synthetic)",
+    "country": "DE",
+    "iban_bank_code": "DE:50070010"
+  },
+  "ORBINL2AXXX": {
+    "name": "Orbis Bank NV (synthetic)",
+    "country": "NL",
+    "iban_bank_code": "NL:ORBI"
+  },
+  "QUILFRPPXXX": {
+    "name": "Quill Banque SA (synthetic)",
+    "country": "FR",
+    "iban_bank_code": "FR:30004"
+  },
+  "DUNEAEADXXX": {
+    "name": "Dune Bank PJSC (synthetic)",
+    "country": "AE",
+    "iban_bank_code": "AE:033"
+  }
+}

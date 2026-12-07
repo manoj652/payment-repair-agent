@@ -1,0 +1,62 @@
+[
+  {
+    "id": "BEN-001",
+    "name": "Rhein Maschinen GmbH",
+    "iban": "DE94500700100123456789",
+    "bic": "ZEPHDEFFXXX",
+    "street": "Industriestrasse",
+    "building": "12",
+    "postcode": "60311",
+    "town": "Frankfurt am Main",
+    "country": "DE",
+    "verified": true
+  },
+  {
+    "id": "BEN-002",
+    "name": "Brightline Retail Ltd",
+    "iban": "GB89HALO20041531926819",
+    "bic": "HALOGB2LXXX",
+    "street": "Market Street",
+    "building": "21",
+    "postcode": "M1 1PW",
+    "town": "Manchester",
+    "country": "GB",
+    "verified": true
+  },
+  {
+    "id": "BEN-003",
+    "name": "Orbis Logistics BV",
+    "iban": "NL18ORBI0417164300",
+    "bic": "ORBINL2AXXX",
+    "street": "Keizersgracht",
+    "building": "100",
+    "postcode": "1015 CX",
+    "town": "Amsterdam",
+    "country": "NL",
+    "verified": true
+  },
+  {
+    "id": "BEN-004",
+    "name": "Cafe Lumiere SARL",
+    "iban": "FR7130004000030001234567890",
+    "bic": "QUILFRPPXXX",
+    "street": "Rue de la Paix",
+    "building": "5",
+    "postcode": "75002",
+    "town": "Paris",
+    "country": "FR",
+    "verified": true
+  },
+  {
+    "id": "BEN-005",
+    "name": "Desert Bloom Trading LLC",
+    "iban": "AE070331234567890123456",
+    "bic": "DUNEAEADXXX",
+    "street": "Sheikh Zayed Road",
+    "building": "88",
+    "postcode": null,
+    "town": "Dubai",
+    "country": "AE",
+    "verified": false
+  }
+]
